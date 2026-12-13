@@ -2,160 +2,108 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Amigo Secreto (códigos)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Amigo secreto 2026</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: radial-gradient(circle at top, #f7f5e9, #e1ece3);
+      display: grid;
+      place-items: center;
       min-height: 100vh;
+      min-height: 100dvh;
       margin: 0;
+      padding: 20px;
+      color: #243a30;
     }
     .card {
-      background: #fff;
-      padding: 24px 28px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      max-width: 420px;
+      background: #fffdf8;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(32,65,43,.12);
+      border: 1px solid #dedfd0;
+      border-top: 5px solid #a3333e;
+      max-width: 430px;
       width: 100%;
     }
-    h1 { font-size: 1.4rem; margin: 0 0 0.25rem; text-align: center; }
-    p  { margin: 0.25rem 0 1.25rem; font-size: 0.95rem; color: #4b5563; text-align: center; }
-    label { display:block; margin-bottom:0.5rem; font-weight:600; font-size:0.95rem; color:#374151; }
+    .decoracion { text-align: center; font-size: 2.1rem; margin-bottom: 12px; }
+    h1 { font-size: 1.65rem; margin: 0 0 10px; text-align: center; color: #24583e; }
+    p { margin: 0 0 24px; font-size: 1rem; color: #526052; text-align: center; line-height: 1.55; }
+    label { display: block; margin-bottom: 8px; font-weight: 600; }
     input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      font-size: 0.95rem;
-      box-sizing: border-box;
+      width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #a9b7aa;
+      font: inherit; background: white; color: #243a30;
     }
     button {
-      margin-top: 14px;
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 9999px;
-      border: none;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: #2563eb;
-      color: white;
+      margin-top: 14px; width: 100%; padding: 13px 12px; border-radius: 10px;
+      border: 0; font: inherit; font-weight: 650; cursor: pointer;
+      background: #24583e; color: white;
     }
-    button:hover { background: #1d4ed8; }
-    .resultado {
-      margin-top: 16px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      text-align: center;
-      display: none;
-    }
-    .resultado.ok {
-      background: #ecfdf5;
-      color: #166534;
-      border: 1px solid #bbf7d0;
-    }
-    .resultado.error {
-      background: #fef2f2;
-      color: #991b1b;
-      border: 1px solid #fecaca;
-    }
-    .nota {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      color: #6b7280;
-      text-align: center;
-    }
+    button:hover { background: #19432e; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #b28a40; outline-offset: 3px; }
+    .resultado { margin-top: 20px; padding: 18px 14px; border-radius: 12px; text-align: center; line-height: 1.5; }
+    .resultado.ok { background: #e6f1e7; color: #194b30; border: 1px solid #bad7bf; }
+    .resultado.error { background: #fff0ef; color: #8e2631; border: 1px solid #eabbbd; }
+    .resultado strong { display: block; font-size: 1.8rem; margin-top: 8px; overflow-wrap: anywhere; }
+    .nota { margin: 22px 0 0; font-size: .87rem; color: #59675a; text-align: center; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Amigo Secreto 🎁 (con códigos)</h1>
-    <p>Escribe tu código para ver a quién le vas a regalar.</p>
-
-    <label for="codigo">Tu código</label>
-    <input id="codigo" type="text" placeholder="Ej: luna" autocomplete="off" />
-
-    <button id="ver">Ver a quién le regalo</button>
-
-    <div id="resultado" class="resultado"></div>
-
-    <div class="nota">
-      El código es privado. Para que sea más divertido, no lo comparta con otras personas.
-    </div>
-  </div>
-
+  <main class="card">
+    <div class="decoracion" aria-hidden="true">🎄 🎁</div>
+    <h1>Amigo secreto 2026</h1>
+    <p>Escribe tu nombre para descubrir a quién le regalarás este año.</p>
+    <form id="consulta">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" type="text" placeholder="Escribe tu nombre" autocomplete="off" autocapitalize="words" spellcheck="false" />
+      <button type="submit">Descubrir mi amigo secreto</button>
+    </form>
+    <div id="resultado" class="resultado" role="status" aria-live="polite" hidden></div>
+    <p class="nota">¡Recuerda mantenerlo en secreto!</p>
+  </main>
   <script>
-    // 🔐 ASIGNACIONES POR CÓDIGO
-    // Clave: código (en minúsculas, sin espacios)
-    // Valor: nombre de la persona a quien le regalan
-    const asignacionesPorCodigo = {
-      "mapache": "Mami",
-      "tigre": "Raul",
-      "leon": "Javier",
-      "gato": "Fressy",
-      "oso": "Licette",
-      "lapa": "Sandra",
-      "jirafa": "Alexia",
-      "mariposa": "Mayron",
-      "perro": "Raul",
-      "tucan": "Aedan",
-    };
+    // Asignaciones fijas del intercambio de 2026.
+    const asignaciones = new Map([
+      ["sandra", "Alexia"],
+      ["alexia", "Javier"],
+      ["javier", "Raul"],
+      ["raul", "Licette"],
+      ["licette", "Aiden"],
+      ["aiden", "Mayron"],
+      ["mayron", "Fressy"],
+      ["fressy", "Sandra"]
+    ]);
+    const nombre = document.getElementById("nombre");
+    const resultado = document.getElementById("resultado");
+    const normalizar = texto => texto.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-    const inputCodigo = document.getElementById("codigo");
-    const botonVer = document.getElementById("ver");
-    const divResultado = document.getElementById("resultado");
-
-    botonVer.addEventListener("click", mostrar);
-    inputCodigo.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") mostrar();
-    });
-
-    function mostrar() {
-      const codigo = normalizar(inputCodigo.value);
-
-      if (!codigo) {
-        pintar("Escribe tu código, por favor.", false);
-        return;
-      }
-
-      const destinatario = asignacionesPorCodigo[codigo];
-
+    function ocultar() {
+      resultado.hidden = true;
+      resultado.replaceChildren();
+    }
+    nombre.addEventListener("input", ocultar);
+    document.getElementById("consulta").addEventListener("submit", event => {
+      event.preventDefault();
+      const clave = normalizar(nombre.value);
+      const destinatario = asignaciones.get(clave);
+      resultado.replaceChildren();
+      resultado.hidden = false;
       if (!destinatario) {
-        pintar("Código no válido. Revisa que esté bien escrito.", false);
+        resultado.className = "resultado error";
+        resultado.textContent = clave ? "No encontramos tu nombre. Revisa que esté bien escrito." : "Escribe tu nombre, por favor.";
         return;
       }
-
-      pintar("Te tocó regalarle a: <strong>" + escapar(destinatario) + "</strong>", true);
-    }
-
-    function normalizar(txt) {
-      return (txt || "")
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, ""); // quita espacios por si escriben "lu na"
-    }
-
-    function pintar(html, ok) {
-      divResultado.style.display = "block";
-      divResultado.innerHTML = html;
-      divResultado.className = "resultado " + (ok ? "ok" : "error");
-    }
-
-    function escapar(str) {
-      return String(str)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
+      resultado.className = "resultado ok";
+      resultado.append(document.createTextNode("Tu amigo(a) secreto(a) de este año es:"));
+      const destacado = document.createElement("strong");
+      destacado.textContent = destinatario;
+      resultado.append(destacado);
+    });
+    window.addEventListener("pageshow", () => {
+      nombre.value = "";
+      ocultar();
+    });
   </script>
 </body>
 </html>
-
-
-
